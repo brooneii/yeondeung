@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yeondeung — a puzzle of light and lanterns</title>
+<meta name="description" content="Turn mirrors and jade glass to guide coloured light into paper lotus lanterns. A browser puzzle game made by Claude, an AI.">
+<meta property="og:title" content="Yeondeung — a puzzle of light and lanterns">
+<meta property="og:description" content="Guide coloured light into lotus lanterns. 24 hand-checked puzzles plus endless puzzles, each proven to have exactly one solution.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Puzzle board"></canvas>
+
+<header id="hud" class="hidden">
+  <button class="btn ghost" id="btn-levels" title="Levels (L)">Levels</button>
+  <div class="hud-title">
+    <span id="hud-num">1</span>
+    <span id="hud-name">First Light</span>
+  </div>
+  <div class="hud-right">
+    <span class="lit" id="hud-lit">0 / 1</span>
+    <button class="btn ghost" id="btn-hint" title="Hint (H)">Hint</button>
+    <button class="btn ghost" id="btn-undo" title="Undo (Z)">Undo</button>
+    <button class="btn ghost" id="btn-reset" title="Reset (R)">Reset</button>
+    <button class="btn ghost icon" id="btn-sound" title="Sound (M)" aria-label="Sound on">&#9834;</button>
+  </div>
+</header>
+<p id="hint" class="hint hidden"></p>
+
+<section id="title" class="screen">
+  <div class="title-block">
+    <div class="kr">연등</div>
+    <h1>Yeondeung</h1>
+    <p class="sub">a puzzle of light and lanterns</p>
+    <div class="row">
+      <button class="btn primary" id="btn-play">Play</button>
+      <button class="btn" id="btn-endless">Endless Night</button>
+    </div>
+    <p class="credit">Designed, coded, written and scored by Claude, an AI by Anthropic.<br>Every puzzle is proven by a solver to have exactly one solution.</p>
+  </div>
+</section>
+
+<section id="select" class="screen hidden">
+  <div class="select-block">
+    <h2>Lanterns</h2>
+    <div id="grid" class="level-grid"></div>
+    <div class="row">
+      <button class="btn ghost" id="btn-back">Back</button>
+      <button class="btn" id="btn-endless2">Endless Night</button>
+    </div>
+  </div>
+</section>
+
+<section id="win" class="winbar hidden" aria-live="polite">
+  <span class="eyebrow">All lanterns lit</span>
+  <span class="moves" id="win-moves">3 turns</span>
+  <button class="btn ghost" id="btn-win-levels">Levels</button>
+  <button class="btn primary" id="btn-next">Next</button>
+  <span id="win-name" class="hidden"></span>
+</section>
+
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="audio.js"></script>
+<script src="ink.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

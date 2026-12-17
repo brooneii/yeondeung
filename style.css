@@ -1,0 +1,153 @@
+/* Fonts are bundled (SIL Open Font License, see fonts/LICENSES.txt) so the game looks the same offline. */
+@font-face { font-family: "YD Inter"; src: url(fonts/Inter_18pt-Regular.woff2) format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "YD Inter"; src: url(fonts/Inter_18pt-Medium.woff2) format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "YD Inter"; src: url(fonts/Inter_18pt-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "YD Cormorant"; src: url(fonts/CormorantGaramond-Medium.woff2) format("woff2"); font-weight: 400 500; font-style: normal; font-display: block; }
+@font-face { font-family: "YD Cormorant"; src: url(fonts/CormorantGaramond-SemiBold.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "YD Cormorant"; src: url(fonts/CormorantGaramond-Italic.woff2) format("woff2"); font-weight: 400 500; font-style: italic; font-display: block; }
+@font-face { font-family: "YD Sei"; src: url(fonts/NotoSerifKR-SemiBold-sub.woff2) format("woff2"); font-weight: 600; font-display: block; }
+
+:root {
+  --ink: #f4ead8;
+  --ink-dim: rgba(244, 234, 216, 0.62);
+  --panel: rgba(18, 16, 40, 0.72);
+  --line: rgba(244, 234, 216, 0.18);
+  --gold: #f2c46b;
+  --btn-h: 40px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0b0d24; overflow: hidden; }
+body {
+  color: var(--ink);
+  font-family: "YD Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+canvas#stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+.hidden { display: none !important; }
+
+/* buttons: label centred on the ink, not on the line box */
+.btn {
+  height: var(--btn-h);
+  padding: 0 18px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font: 500 15px/1 "YD Inter", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(244, 234, 216, 0.35); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--gold); color: #2a1a06; border-color: transparent; font-weight: 600; }
+.btn.primary:hover { background: #f7d184; }
+.btn.ghost { background: transparent; }
+.btn.icon { width: var(--btn-h); padding: 0; font-size: 18px; }
+.btn.off { opacity: 0.45; }
+
+#hud {
+  position: fixed; left: 0; right: 0; top: 0;
+  height: 64px;
+  padding: 0 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  z-index: 5;
+}
+.hud-title { display: flex; align-items: baseline; gap: 10px; position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+#hud-num { font: 600 13px/1 "YD Inter", sans-serif; color: var(--gold); letter-spacing: 0.08em; }
+#hud-name { font: 600 24px/1 "YD Cormorant", Georgia, serif; letter-spacing: 0.01em; }
+.hud-right { display: flex; align-items: center; gap: 6px; }
+.lit { font: 500 13px/1 "YD Inter", sans-serif; color: var(--ink-dim); margin-right: 8px; font-variant-numeric: tabular-nums; }
+
+.hint {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+  margin: 0; padding: 10px 18px;
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font: 400 15px/1.35 "YD Inter", sans-serif;
+  color: var(--ink);
+  max-width: min(560px, 92vw);
+  text-align: center;
+  z-index: 5;
+}
+
+.screen {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+}
+.screen.overlay { background: rgba(8, 8, 24, 0.42); backdrop-filter: blur(2px); }
+
+.title-block, .select-block, .win-block { text-align: center; padding: 24px; }
+.kr { font: 600 22px/1 "YD Sei", serif; color: var(--gold); letter-spacing: 0.3em; margin-right: -0.3em; }
+h1 {
+  margin: 14px 0 0;
+  font: 500 clamp(56px, 11vw, 112px)/1 "YD Cormorant", Georgia, serif;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 40px rgba(242, 196, 107, 0.35);
+}
+.sub { margin: 14px 0 34px; font: 400 18px/1.2 "YD Cormorant", Georgia, serif; font-style: italic; color: var(--ink-dim); letter-spacing: 0.02em; }
+.row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.credit { margin: 40px auto 0; max-width: 460px; font: 400 13px/1.6 "YD Inter", sans-serif; color: var(--ink-dim); }
+
+h2 { margin: 0 0 22px; font: 500 40px/1 "YD Cormorant", Georgia, serif; }
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 64px);
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+.level-grid button {
+  width: 64px; height: 64px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  font: 500 18px/1 "YD Inter", sans-serif;
+  font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.level-grid button:hover { background: rgba(255, 255, 255, 0.12); }
+.level-grid button.done { border-color: rgba(242, 196, 107, 0.65); color: var(--gold); box-shadow: inset 0 0 18px rgba(242, 196, 107, 0.18); }
+
+/* win bar: sits in the bottom band so the lit board stays visible */
+.winbar {
+  position: fixed; left: 50%; bottom: 11px; transform: translateX(-50%);
+  height: 50px;
+  padding: 0 5px 0 22px;
+  display: flex; align-items: center; gap: 14px;
+  border-radius: 25px;
+  background: var(--panel);
+  border: 1px solid rgba(242, 196, 107, 0.35);
+  box-shadow: 0 0 40px rgba(242, 196, 107, 0.12);
+  z-index: 12;
+  white-space: nowrap;
+}
+.eyebrow { font: 600 12px/1 "YD Inter", sans-serif; letter-spacing: 0.18em; margin-right: -0.18em; text-transform: uppercase; color: var(--gold); }
+.moves { font: 400 14px/1 "YD Inter", sans-serif; color: var(--ink-dim); margin-right: 4px; }
+
+@media (max-width: 720px) {
+  #hud { height: 56px; padding: 0 8px; }
+  .hud-title { position: static; transform: none; flex-direction: column; align-items: center; gap: 4px; }
+  #hud-name { font-size: 19px; }
+  .btn { padding: 0 12px; font-size: 14px; }
+  #btn-hint, .lit { display: none; }
+  .winbar { gap: 8px; padding-left: 16px; }
+  .winbar .moves { display: none; }
+  .level-grid { grid-template-columns: repeat(4, 60px); gap: 10px; }
+  .level-grid button { width: 60px; height: 60px; }
+}
+
+/* Own layer per button: otherwise the background is rounded to the nearest pixel and the label down, which puts the
+   label 1 px high at .5-.99 px positions. As a layer, box and label snap together. */
+.btn, .level-grid button { will-change: transform; }
